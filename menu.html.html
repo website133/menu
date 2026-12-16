@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --bg:#f6fbf7;
+  --green:#175f47;
+  --green-dark:#0f3f2f;
+  --mint:#6aa98c;      /* description color (light green) */
+  --neon:#a8c93f;      /* neon accent */
+  --line:#d9eee1;
+  --head:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);background:var(--bg);color:var(--green-dark);line-height:1.5}
+
+header{background:var(--green);text-align:center;padding:14px 16px 4px}
+header img{width:min(260px,62vw);height:auto;display:block;margin:0 auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%)}
+/* top category bar (no hero: menu starts right away) */
+nav{position:sticky;top:0;z-index:10;background:var(--green);padding:10px 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+nav ul{display:flex;gap:8px;list-style:none;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:block;white-space:nowrap;text-decoration:none;color:var(--white);font-weight:500;font-size:.9rem;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);transition:.2s}
+nav a:hover,nav a:focus-visible{background:var(--neon);color:var(--green-dark);border-color:var(--neon);box-shadow:0 0 8px rgba(168,201,63,.45);outline:none}
+
+main{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+section{padding:34px 0 8px}
+section h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,4vw,2.4rem);color:var(--green);display:inline-block;padding-bottom:6px;margin-bottom:20px;border-bottom:3px solid var(--neon);}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:14px}
+.item{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--neon);border-radius:14px;padding:14px 16px;transition:box-shadow .3s ease,transform .3s ease}
+.item:hover{box-shadow:0 6px 18px -8px rgba(168,201,63,.7);transform:translateY(-2px)}
+.pic{aspect-ratio:16/10;border-radius:10px;overflow:hidden;margin-bottom:12px;background:#e6f2ea;display:flex;align-items:center;justify-content:center;color:var(--mint)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic svg{width:38px;height:38px;opacity:.7}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.name{font-family:var(--head);font-weight:600;font-size:1.1rem;color:var(--green)}
+.price{font-weight:700;font-size:.95rem;color:var(--green-dark);background:var(--neon);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.desc{margin-top:6px;font-size:.9rem;color:var(--mint)}
+
+/* footer info */
+footer{background:var(--green);color:var(--white);padding:40px 16px}
+.info{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:36px}
+footer h3{font-family:var(--head);font-size:1.4rem;margin-bottom:10px;color:var(--neon)}
+footer a{color:var(--white)}
+.block{margin-bottom:22px}
+iframe{margin-bottom:16px}
+.shared{max-width:1100px;margin:30px auto 0;padding-top:26px;border-top:1px solid rgba(255,255,255,.22);display:grid;grid-template-columns:1fr 1.4fr;gap:36px}
+.shared table{max-width:380px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18)}
+caption{text-align:left;font-weight:700;color:var(--neon);padding-bottom:4px}
+table{border-collapse:collapse;width:100%}
+td{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+td:last-child{text-align:right}
+iframe{width:100%;height:320px;border:0;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+@media(max-width:760px){.info,.shared{grid-template-columns:1fr}iframe{height:260px}.name{font-size:1.02rem}}
+img,iframe,table{max-width:100%}
+section{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+section.in{opacity:1;transform:none}
+nav a{transition:background .25s ease,color .25s ease,box-shadow .25s ease}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}section{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header><img alt="Fropa" src="img.jpeg"></header>
+<nav><ul id="nav"></ul></nav>
+<main id="menu"></main>
+
+<footer>
+  <div class="info">
+    <div class="branch">
+      <h3>Find us &ndash; Abu Samra</h3>
+     <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d205.68396439168671!2d35.844282491122385!3d34.42819201786742!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2slb!4v1797438540425!5m2!1sen!2slb" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe> </div>
+    <div class="branch">
+      <h3>Find us &ndash; Dam w Farez</h3>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3291.1149497659785!2d35.824383175061435!3d34.4238351730194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1521f142fd5dc6d5%3A0xaf8d5f24dec20d39!2sFroopa!5e0!3m2!1sen!2slb!4v1797438286725!5m2!1sen!2slb" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </div>
+  <div class="shared">
+    <div>
+      <h3>Call us</h3>
+      <a href="tel:+9613486576">+961 3 486 576</a><!-- CHANGE PHONE (text and href) -->
+    </div>
+    <div>
+      <h3>Opening hours</h3>
+      <!-- CHANGE OPENING HOURS -->
+      <table>
+        <tr><td>Monday &ndash; Thursday</td><td>8:00 AM &ndash; 12:00 AM</td></tr>
+        <tr><td>Friday &ndash; Saturday</td><td>8:00 AM &ndash; 2:00 AM</td></tr>
+        <tr><td>Sunday</td><td>8:00 AM &ndash; 12:00 AM</td></tr>
+      </table>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   FILL YOUR PRODUCTS HERE
+   Each section has 7 products: n = name, d = description, p = price, img = photo (optional, e.g. "img/latte.jpg")
+   ============================================================ */
+const CURRENCY = "$";
+
+const p = (n, d, pr, img) => ({n, d, p: pr, img});   // img = image path or link (optional)
+const blank = () => Array.from({length:7}, (_, i) => p("Product name " + (i+1), "Short description of the product", "0.00"));
+
+const sections = [
+  {t:"Hot Drinks", items: blank()},
+  {t:"Sahlab", items: blank()},
+  {t:"Ice Latte", items: blank()},
+  {t:"Matcha Latte", items: blank()},
+  {t:"Fresh Juice", items: blank()},
+  {t:"Milk Shakes", items: blank()},
+  {t:"Frappes", items: blank()},
+  {t:"Smoothie", items: blank()},
+  {t:"Dessert", items: blank()},
+  {t:"Shisha", items: blank()},
+  {t:"Water", items: blank()},
+  {t:"Fresh Shots", items: blank()},
+  {t:"Healthy Snacks", items: blank()},
+  {t:"Protein Shakes", items: blank()},
+  {t:"Baguettes", items: blank()}
+];
+
+const PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg>';
+
+/* ---------- rendering (no need to edit below) ---------- */
+const menu = document.getElementById("menu");
+const nav = document.getElementById("nav");
+sections.forEach((s, i) => {
+  const id = "s" + i;
+  nav.insertAdjacentHTML("beforeend", `<li><a href="#${id}">${s.t}</a></li>`);
+  menu.insertAdjacentHTML("beforeend", `
+    <section id="${id}">
+      <h2>${s.t}</h2>
+      <div class="grid">
+        ${s.items.map(x => `
+          <article class="item">
+            <div class="pic">${x.img ? `<img src="${x.img}" alt="${x.n}" loading="lazy">` : PH}</div>
+            <div class="top"><span class="name">${x.n}</span><span class="price">${CURRENCY}${x.p}</span></div>
+            <p class="desc">${x.d}</p>
+          </article>`).join("")}
+      </div>
+    </section>`);
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:0.05});
+document.querySelectorAll("section").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
